@@ -1,5 +1,7 @@
 # 禾序农作物产量预测公开演示
 
+在线地址  https://wang-ail-u.github.io/hexu-crop-yield-demo/
+
 这是 GitHub Pages 静态版，只包含预计算的公开演示页面。
 
 - 不运行 Flask、Python、SQLite 或本地模型
