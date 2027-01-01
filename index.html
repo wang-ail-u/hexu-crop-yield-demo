@@ -85,6 +85,8 @@ const modelNames=Array.isArray(window.models)?window.models:['上年基线','岭
 const panelYears=()=>[...new Set((D?.panel||[]).map(r=>Number(r.年份)).filter(Number.isFinite))].sort((a,b)=>b-a)
 const actualYears=()=>panelYears().filter(y=>D.panel.some(r=>Number(r.年份)==y&&finite(r.单产)))
 const inputYears=()=>panelYears().filter(y=>D.panel.some(r=>Number(r.年份)==y&&finite(r.上年单产)))
+function median(a){const z=a.filter(finite).map(Number).sort((x,y)=>x-y);if(!z.length)return null;const m=Math.floor(z.length/2);return z.length%2?z[m]:(z[m-1]+z[m])/2}
+function weatherSeries(rows,years,key){const fallback=median(rows.filter(r=>Number(r.年份)<=2021&&finite(r[key])).map(r=>r[key]));return years.map(t=>{const z=rows.filter(r=>Number(r.年份)==t&&finite(r[key]));return z.length?sum(z,key)/z.length:fallback})}
 function graph(id,labels,series,bar=false){
  let node=$(id);if(!node)return
  if(typeof echarts==='undefined'){node.innerHTML='<p>图表组件未加载，请刷新页面。</p>';return}
